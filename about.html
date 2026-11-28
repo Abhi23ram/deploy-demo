@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secondary page for verifying multi-page static deployment routing.">
+  <title>About — Deploy Demo</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>deploy-demo</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">Home</a>
+        <a class="nav-link active" href="./about.html">About</a>
+        <button id="theme-toggle" class="btn btn-secondary" type="button" aria-label="Toggle color theme">
+          Toggle Theme
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card">
+      <span class="badge badge-info">Multi-Page Check</span>
+      <h1>About This Deployment Demo</h1>
+      <p class="subtitle">
+        If this page loaded with styles and navigation intact, relative paths across multiple
+        HTML entry points are resolving correctly on your hosting provider.
+      </p>
+
+      <h2>Included Files</h2>
+      <ul class="file-list">
+        <li><code>index.html</code> — Main landing page and live deployment diagnostics</li>
+        <li><code>about.html</code> — Secondary page for testing multi-page links</li>
+        <li><code>404.html</code> — Self-contained fallback error page for unknown routes</li>
+        <li><code>styles.css</code> — Responsive layout and dark/light theme styles</li>
+        <li><code>script.js</code> — Client-side checks, counter test, and theme toggle</li>
+        <li><code>favicon.svg</code> — Vector icon to prevent missing favicon 404s</li>
+        <li><code>robots.txt</code> — Crawler directive file</li>
+        <li><code>.nojekyll</code> — Disables Jekyll preprocessing on GitHub Pages</li>
+      </ul>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="./index.html">Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>deploy-demo · Pure HTML, CSS &amp; JavaScript · No build step required</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

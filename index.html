@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A minimal static website to verify HTML, CSS, JavaScript, asset loading, and routing across static hosting deployments.">
+  <title>Deploy Demo — Static Site Check</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>deploy-demo</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link active" href="./index.html">Home</a>
+        <a class="nav-link" href="./about.html">About</a>
+        <button id="theme-toggle" class="btn btn-secondary" type="button" aria-label="Toggle color theme">
+          Toggle Theme
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero card">
+      <span class="badge badge-info">Static Deployment Verification</span>
+      <h1>Your Static Website Is Live</h1>
+      <p class="subtitle">
+        Use this minimal site to verify that HTML, relative CSS/JS assets, favicon,
+        multi-page links, and custom 404 routing behave properly after deployment.
+      </p>
+    </section>
+
+    <section class="grid" aria-label="Deployment diagnostics">
+      <article class="card">
+        <h2>Asset &amp; Runtime Checks</h2>
+        <ul class="check-list">
+          <li class="check-item">
+            <span>HTML Document</span>
+            <span class="status status-ok">Loaded</span>
+          </li>
+          <li class="check-item">
+            <span>Stylesheet (<code>styles.css</code>)</span>
+            <span id="css-status" class="status status-warn css-loaded-target">Checking...</span>
+          </li>
+          <li class="check-item">
+            <span>Script (<code>script.js</code>)</span>
+            <span id="js-status" class="status status-fail">Not Running</span>
+          </li>
+          <li class="check-item">
+            <span>Transport</span>
+            <span id="protocol-status" class="status status-warn">Checking...</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Environment Details</h2>
+        <dl class="details-list">
+          <div class="detail-row">
+            <dt>Host</dt>
+            <dd id="env-host">—</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Path</dt>
+            <dd id="env-path">—</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Protocol</dt>
+            <dd id="env-protocol">—</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Loaded At</dt>
+            <dd id="env-time">—</dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="Interactive and routing tests">
+      <article class="card">
+        <h2>Interactive JS Test</h2>
+        <p>Click the button to confirm event listeners and DOM updates work on your deployed host.</p>
+        <div class="actions">
+          <button id="counter-btn" class="btn btn-primary" type="button">
+            Clicks: <span id="click-count">0</span>
+          </button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Routing &amp; 404 Test</h2>
+        <p>Check multi-page navigation and confirm how your host serves missing routes.</p>
+        <div class="actions">
+          <a class="btn btn-secondary" href="./about.html">Visit About Page</a>
+          <a class="btn btn-secondary" href="./non-existent-page">Trigger 404 Page</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>deploy-demo · Pure HTML, CSS &amp; JavaScript · No build step required</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
